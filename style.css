@@ -1,0 +1,54 @@
+* {
+    font-family: sans-serif;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 400px);
+    gap: 20px;
+}
+
+.card {
+    padding: 50px;
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    flex-grow: 0;
+    gap: 15px;
+    background-color: lightgrey;
+    border-radius: 10px;
+}
+
+dialog {
+    width: 50%;
+}
+
+form {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+}
+
+form > input {
+    padding: 5px 10px;
+}
+
+
+button {
+    display: block;
+    padding: 10px 20px;
+    font-weight: 700;
+    background-color: dodgerblue;
+    border: none;
+    border-radius: 10px;
+    color: whitesmoke;
+}
+
+body > button{
+    margin-top: 25px;
+}
