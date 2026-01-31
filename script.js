@@ -1,31 +1,75 @@
 
-let myLibrary = [];
+class Library {
+    constructor(){
+        this.library = [];
+    }
+
+    addBook(book){
+        this.library.push(book);
+    }
+
+    getLibrary(){
+        return this.library;
+    }
+    deleteBook(bookId){
+        const bookIndex = this.library.findIndex((book) => book.id === bookId);
+        console.log(bookIndex);
+        if(bookIndex !== -1){
+            this.library.splice(bookIndex,1);
+        }
+
+    }
+    toggleRead(bookId){
+        const bookIndex = this.library.findIndex((book) => book.id === bookId);
+        if(bookIndex !== -1){
+            let book = this.library[bookIndex];
+            book.read = (book.read === true) ? false : true;
+        }
+    }
+}
+
+let myLibrary = new Library();
 
 const container = document.querySelector(".container");
 const dialog = document.querySelector("dialog");
 
-function Book(title, author, pages, read){
-    if (!new.target){
-        throw Error("please use new!");
+class Book{
+    id = crypto.randomUUID();
+    title;
+    author;
+    pages;
+    read;
+    constructor(title, author, pages, read){
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read === "true";
     }
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read === "true";
-    this.info = function() {
-        return`${this.title} by ${this.author}, ${this.pages} pages`;
-    }
-}
 
-function addBookToLibrary(title, author, pages, read){
-    let book = new Book(title, author, pages, read);
-    myLibrary.push(book);
+    get id(){
+        return this.id;
+    }
+    get title(){
+        return this.title;
+    }
+    get author(){
+        return this.author;
+    }
+    get pages(){
+        return this.pages;
+    }
+    get read(){
+        return this.read;
+    }
+
+    set read(value){
+        this.read = value;
+    }
 }
 
 function displayBooks(){
     container.innerHTML = "";
-    for(let book of myLibrary){
+    for(let book of myLibrary.getLibrary()){
         let card = document.createElement("div");
         card.classList.add("card");
         let title = book.title;
@@ -46,36 +90,17 @@ function displayBooks(){
             <h2>${(read === true) ? "True" : "False"}</h2>
         `;
         deleteButton.addEventListener("click", ()=> {
-            deleteBook(book.id);
+            myLibrary.deleteBook(book.id);
+            displayBooks();
         })
         readToggleButton.addEventListener("click", ()=> {
-            toggleRead(book.id);
+            myLibrary.toggleRead(book.id);
+            displayBooks();
         })
         card.append(deleteButton, readToggleButton);
         container.appendChild(card);
     }
 }
-
-function deleteBook(bookId){
-    console.log(bookId);
-    let index = myLibrary.findIndex((book) => book.id === bookId);
-    myLibrary.splice(index, 1);
-    displayBooks();
-}
-
-function toggleRead(bookId){
-    let book = myLibrary.find((book) => book.id === bookId);
-    book.read = (book.read == true)? false : true;
-    displayBooks();
-}
-
-let deleteBookButtons = document.querySelectorAll(".delete-btn");
-deleteBookButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        let bookId = button;
-        console.log(bookId);
-    });
-});
 
 function clearForm() {
     let title = document.querySelector("#title");
@@ -99,11 +124,12 @@ submit.addEventListener("click", (event) => {
     let author = document.querySelector("#author").value;
     let pages = document.querySelector("#pages").value;
     let read = document.querySelector("#read").value;
-    addBookToLibrary(title,author,pages,read);
+    let book = new Book(title,author,pages,read);
+    myLibrary.addBook(book);
     clearForm();
     dialog.close();
     displayBooks();
 })
 
-addBookToLibrary("The Hobbit", "J. R Tolkein", 600, "true");
+myLibrary.addBook(new Book("The Hobbit", "J. R Tolkein", 600, "true"));
 displayBooks();
